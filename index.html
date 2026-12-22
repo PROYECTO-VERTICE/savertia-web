@@ -88,7 +88,7 @@
 <div class="eyebrow">Programa de colaboración</div>
 <h2>Crece con Savertia.</h2>
 <p>Si asesoras a empresas o conoces negocios que necesitan mejorar sus procesos, podemos colaborar. Tú mantienes la relación de confianza; nosotros aportamos metodología y soluciones.</p>
-<div class="actions"><a href="#contacto" class="btn light" data-interest="Colaboración profesional">Quiero colaborar ↗</a><button class="btn ghost" data-open="portals">Acceder a mi portal</button></div></div>
+<div class="actions"><a href="#contacto" class="btn light" data-interest="Colaboración profesional">Quiero colaborar ↗</a><a class="btn ghost" href="https://portal.savertia.com/colaboradores">Acceder a mi portal</a></div></div>
 <div class="partner-list">
 <div><span class="tick">✓</span>Derivación y seguimiento de oportunidades</div>
 <div><span class="tick">✓</span>Visibilidad de proyectos y comisiones pactadas</div>
@@ -108,7 +108,7 @@
 <details><summary>¿Cómo funciona el programa de colaboradores?</summary>
 <p>Las condiciones se acuerdan individualmente, incluyendo el proceso de derivación, seguimiento y las comisiones que correspondan.</p></details>
 <details><summary>¿Cómo se accede a los portales privados?</summary>
-<p>Mediante el acceso de área privada de la web. Cada portal mantiene sus propios permisos e inicio de sesión cuando estén implantados.</p></details></div></div></section>
+<p>Abre Área privada, elige Clientes o Colaboradores y entra con la cuenta autorizada para ese espacio.</p></details></div></div></section>
 <section class="section" id="contacto">
 <div class="wrap contactgrid">
 <div>
@@ -137,15 +137,12 @@
 <div class="dialog-head">
 <h2>Área privada</h2><button class="close" data-close aria-label="Cerrar">×</button></div>
 <p>Selecciona el espacio al que deseas acceder. Los permisos se gestionan en el portal de destino.</p>
-<div class="portals" id="portalList"></div>
-<details class="config" id="config"><summary>Configurar enlaces (solo en esta vista local)</summary>
-<p class="note" style="margin-top:8px">Pega las URL HTTPS de los portales existentes. Se guardan únicamente en este navegador; no se publican ni crean usuarios. No introduzcas claves ni enlaces con tokens.</p>
-<form id="portalForm">
-<div id="portalFields"></div><button class="btn primary" type="submit">Guardar enlaces</button> <button class="btn outline" type="button" id="resetLinks">Restablecer</button>
-<p class="feedback" id="portalFeedback" aria-live="polite"></p></form>
-</details></dialog>
+<div class="portals" id="portalList">
+<div class="portal"><div><strong>Clientes</strong><p>Tu espacio de cliente</p></div><a class="btn primary" href="https://portal.savertia.com/clientes">Acceso clientes ↗</a></div>
+<div class="portal"><div><strong>Colaboradores</strong><p>Tu espacio de colaboración</p></div><a class="btn primary" href="https://portal.savertia.com/colaboradores">Acceso colaboradores ↗</a></div>
+</div></dialog>
 <dialog id="legal">
 <div class="dialog-head">
 <h2>Información de la versión</h2><button class="close" data-close aria-label="Cerrar">×</button></div>
-<p>Este prototipo no contiene un aviso legal ni una política de privacidad definitiva. Antes de publicar, deben incorporarse la identidad y datos de contacto reales del prestador, las condiciones y la información de privacidad aplicable. La configuración de enlaces de demostración utiliza almacenamiento local del navegador. La calculadora no transmite datos y el formulario prepara un texto local. Los portales externos tienen sus propias condiciones y medidas de seguridad.</p></dialog>
+<p>Este prototipo no contiene un aviso legal ni una política de privacidad definitiva. Antes de publicar, deben incorporarse la identidad y datos de contacto reales del prestador, las condiciones y la información de privacidad aplicable. La calculadora no transmite datos y el formulario prepara un texto local. Los portales externos tienen sus propias condiciones y medidas de seguridad.</p></dialog>
 <script src="js/app.js"></script></body></html>

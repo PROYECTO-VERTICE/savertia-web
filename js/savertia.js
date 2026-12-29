@@ -178,10 +178,9 @@
     if (opt) sel.value = opt.value;
   }));
 
-  // Formulario: abre el correo del usuario con la solicitud preparada
+  // Formulario de contacto: valida y envía a Netlify Forms
   const form = $('#contactForm'), msg = $('#formMsg');
   form.addEventListener('submit', e => {
-    e.preventDefault();
     let firstBad = null;
     $$('input[required], textarea[required]', form).forEach(el => {
       const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !el.checkValidity());
@@ -189,6 +188,7 @@
       if (bad && !firstBad) firstBad = el;
     });
     if (firstBad) {
+      e.preventDefault();
       msg.className = 'form-msg err';
       msg.textContent = firstBad.type === 'checkbox'
         ? 'Para enviar la solicitud, acepta la Política de privacidad.'
@@ -196,11 +196,8 @@
       firstBad.focus();
       return;
     }
-    const d = new FormData(form);
-    const subject = `Solicitud web: ${d.get('interes')} · ${d.get('empresa')}`;
-    const body = `Nombre: ${d.get('nombre')}\nEmpresa: ${d.get('empresa')}\nCorreo: ${d.get('correo')}\nInterés: ${d.get('interes')}\n\n${d.get('mensaje') || ''}`;
-    window.location.href = `mailto:admin@savertia.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    msg.className = 'form-msg';
-    msg.textContent = 'Se ha abierto tu programa de correo con la solicitud preparada. Solo tienes que enviarla.';
+    const btn = $('button[type=submit]', form);
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    msg.className = 'form-msg'; msg.textContent = '';
   });
 })();

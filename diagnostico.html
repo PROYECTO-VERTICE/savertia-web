@@ -63,6 +63,7 @@
   <form class="fcard tilt-soft" id="dx" name="diagnostico" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="campo_web" novalidate>
     <input type="hidden" name="form-name" value="diagnostico">
     <input type="hidden" name="origen" id="origen" value="directo">
+    <input type="hidden" name="link_token" id="link-token" value="">
     <p class="hp"><label>No rellenar: <input name="campo_web" tabindex="-1" autocomplete="off"></label></p>
 
     <ol class="steps" aria-label="Pasos del formulario">
@@ -204,7 +205,7 @@
         </label>
       </div>
       <div class="grid2">
-        <label class="f">¿Quién te ha recomendado Savertia? <em>Opcional</em><input name="recomendado_por" id="recomendado"></label>
+        <label class="f">¿Quién te ha recomendado Savertia? <em id="refOptional">Opcional</em><input name="recomendado_por" id="recomendado"></label>
         <label class="f">Persona de contacto en esa asesoría <em>Opcional</em><input name="contacto_colaborador"></label>
       </div>
 
@@ -216,7 +217,7 @@
 
       <details class="privacy">
         <summary>Información básica sobre protección de datos</summary>
-        <p><strong>Responsables:</strong> los titulares de Savertia (ver <a href="aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a>). <strong>Finalidad:</strong> estudiar tu solicitud, contactarte y preparar un diagnóstico o una propuesta. <strong>Legitimación:</strong> medidas precontractuales a petición tuya y, para lo marcado como opcional, tu consentimiento. <strong>Destinatarios:</strong> no cedemos tus datos; si lo autorizas, solo informamos a quien te ha recomendado del estado de la solicitud. Los formularios se alojan en Netlify, Inc., con garantías para transferencias internacionales. <strong>Conservación:</strong> hasta 12 meses si no se llega a contratar. <strong>Derechos:</strong> acceso, rectificación, supresión y los demás explicados en la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>, escribiendo a admin@savertia.com.</p>
+        <p><strong>Responsables:</strong> los titulares de Savertia (ver <a href="aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a>). <strong>Finalidad:</strong> estudiar tu solicitud, contactarte y preparar un diagnóstico o una propuesta. <strong>Legitimación:</strong> medidas precontractuales a petición tuya y, para lo marcado como opcional, tu consentimiento. <strong>Destinatarios:</strong> no cedemos tus datos; si lo autorizas, solo informamos a quien te ha recomendado del estado de la solicitud. Las respuestas se reciben mediante Netlify y se incorporan al sistema de gestión privado de Savertia (Supabase). <strong>Conservación:</strong> hasta 12 meses si no se llega a contratar. <strong>Derechos:</strong> acceso, rectificación, supresión y los demás explicados en la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>, escribiendo a admin@savertia.com.</p>
       </details>
     </fieldset>
 

@@ -1,8 +1,11 @@
 # Web de Savertia
 
-Web corporativa de **Savertia**, publicada con GitHub Pages desde la rama `main`.
+Web corporativa de **Savertia**, publicada en Netlify desde la rama `main`.
 
-- **Web publicada:** https://proyecto-vertice.github.io/savertia-web/
+- **Web publicada:** https://www.savertia.com
+- **Formulario de diagnóstico:** https://www.savertia.com/diagnostico.html (para colaboradores: `?ref=nombre-del-colaborador`, y opcionalmente `&sector=inmobiliaria`)
+- **Respuestas de formularios:** Netlify > Forms (`diagnostico` y `contacto`), con aviso a admin@savertia.com
+- **Última actualización:** 29 de diciembre de 2026
 - **Responsables:** Aleix y Fran (los dos, al 50 %)
 
 ---
@@ -11,10 +14,15 @@ Web corporativa de **Savertia**, publicada con GitHub Pages desde la rama `main`
 
 | Archivo | Qué contiene | Qué se toca aquí |
 |---|---|---|
-| `index.html` | Estructura y textos de la web | Títulos, párrafos, secciones, enlaces |
-| `css/estilos.css` | Diseño | Colores, tipografías, tamaños, espaciados |
-| `js/app.js` | Funcionamiento | Calculadora, formulario, menú, ventanas |
-| `img/` | Imágenes | Logo (`logo-icono.png`, `logo-texto.png`) y `favicon.png` |
+| `index.html` | Portada: textos, secciones, preguntas frecuentes y datos estructurados para Google | Títulos, párrafos, secciones, enlaces |
+| `diagnostico.html` + `gracias.html` | Formulario de diagnóstico y página de confirmación | Preguntas del formulario |
+| `aviso-legal.html`, `privacidad.html`, `cookies.html` | Textos legales | Datos de los titulares y fecha de actualización |
+| `css/savertia.css`, `css/formulario.css` | Diseño de la portada y del formulario | Colores, tipografías, tamaños, espaciados |
+| `js/savertia.js`, `js/formulario.js` | Funcionamiento: calculadora, efectos, formularios | Lógica de la web |
+| `img/`, `fonts/` | Logos, imagen para compartir (`og-savertia.png`) y tipografías | Imágenes |
+| `sitemap.xml`, `robots.txt`, `netlify.toml` | SEO y cabeceras del servidor | Actualizar `lastmod` del sitemap al cambiar una página |
+
+Los archivos `css/estilos.css`, `js/app.js`, `img/logo-icono.png` e `img/logo-texto.png` son de la versión anterior y ya no se usan.
 
 Separar la web en archivos permite que uno cambie textos mientras el otro toca el diseño sin pisarse.
 

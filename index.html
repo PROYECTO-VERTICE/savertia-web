@@ -1,148 +1,374 @@
 <!doctype html>
-<html lang="es"><head>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Savertia, consultoría estratégica de optimización empresarial, automatización e inteligencia artificial para pymes.">
+<meta name="description" content="Savertia, consultoría de optimización empresarial para pymes: procesos, automatización, control financiero e inteligencia artificial cuando aporta valor.">
+<meta name="theme-color" content="#071B2B">
 <title>Savertia | Haz que tu empresa funcione mejor</title>
-<link rel="stylesheet" href="css/estilos.css">
-<link rel="icon" type="image/png" href="img/favicon.png"></head><body>
-<header class="top">
-<div class="wrap nav"><a href="#inicio" class="brand" aria-label="Savertia, inicio"><img class="mark" src="img/logo-icono.png" alt=""><img class="word" src="img/logo-texto.png" alt="Savertia"></a>
-<nav class="navlinks" id="navlinks" aria-label="Navegación principal"><a href="#servicios">Soluciones</a><a href="#metodo">Cómo trabajamos</a><a href="#ahorro">Calculadora</a><a href="#colaboradores">Colaboradores</a><button class="link" data-open="portals" style="font-weight:700">Área privada ↗</button></nav>
-<div class="navact"><a class="btn primary" href="#contacto">Solicitar diagnóstico <span>↗</span></a><button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
-<main id="inicio">
-<section class="hero">
-<div class="wrap hero-grid">
-<div>
-<div class="eyebrow">Consultoría estratégica empresarial</div>
-<h1>Haz que tu empresa <span>funcione mejor.</span></h1>
-<p>Detectamos dónde pierdes tiempo, dinero y oportunidades. Diseñamos soluciones a medida para simplificar procesos, automatizar tareas y tomar mejores decisiones.</p>
-<div class="actions"><a href="#contacto" class="btn light">Solicitar diagnóstico inicial ↗</a><a href="#servicios" class="btn ghost">Explorar soluciones</a></div>
-<p class="micro">Estrategia · Optimización · Automatización · Inteligencia artificial</p></div>
-<div class="visual" aria-label="Ejemplo ilustrativo de diagnóstico">
-<div class="visual-top">
-<div><strong>Diagnóstico Savertia</strong><br><small>Panel de impacto · ejemplo ilustrativo</small></div><span class="pill">SIMULACIÓN</span></div>
-<h3>De los datos a las decisiones.</h3>
-<p>Ejemplo: un equipo dedica 80 horas al mes a tareas repetitivas; una reducción del 40 % liberaría 32 horas.</p>
-<div class="metricgrid">
-<div class="metric"><small>Tiempo recuperado / mes</small><b>32 <em>h</em></b></div>
-<div class="metric"><small>Valor estimado / mes</small><b><em>800</em> €</b></div></div>
-<div class="bars">
-<div class="barlabel"><span>Proceso actual</span><strong>80 h</strong></div>
-<div class="track"><i style="width:100%"></i></div>
-<div class="barlabel"><span>Proceso optimizado</span><strong>48 h</strong></div>
-<div class="track"><i class="after" style="width:60%"></i></div></div>
-<p style="margin:12px 0 0;font-size:.72rem">Hipótesis: coste de 25 €/hora. No son resultados de clientes ni ahorro garantizado.</p></div></div></section>
-<div class="strip">
-<div class="wrap">
-<div><span class="tick">✓</span>Diagnóstico a medida</div>
-<div><span class="tick">✓</span>Soluciones multisectoriales</div>
-<div><span class="tick">✓</span>Presupuestos por fases</div>
-<div><span class="tick">✓</span>Impacto medible</div></div></div>
-<section class="section" id="servicios">
-<div class="wrap">
-<div class="eyebrow">Nuestras soluciones</div>
-<h2>Menos fricción. Más capacidad para crecer.</h2>
-<p class="lead">La tecnología es una herramienta, no el objetivo. Partimos de tus necesidades y elegimos las soluciones que tienen sentido para tu negocio.</p>
-<div class="grid3" id="servicegrid"></div></div></section>
-<section class="section soft" id="metodo">
-<div class="wrap">
-<div class="eyebrow">Nuestra metodología</div>
-<h2>Un plan claro, de principio a fin.</h2>
-<p class="lead">Primero entendemos tu empresa. Después priorizamos las mejoras y acordamos su alcance, coste y forma de medirlas.</p>
-<div class="steps">
-<article class="step"><b>01 / DIAGNÓSTICO</b>
-<h3>Entendemos tu negocio</h3>
-<p>Revisamos procesos, herramientas y puntos de dolor para identificar oportunidades.</p></article>
-<article class="step"><b>02 / ESTRATEGIA</b>
-<h3>Definimos prioridades</h3>
-<p>Proponemos un plan por fases con alcance, presupuesto y objetivos medibles.</p></article>
-<article class="step"><b>03 / IMPLANTACIÓN</b>
-<h3>Lo hacemos realidad</h3>
-<p>Diseñamos, probamos e implantamos las mejoras acordadas con tu equipo.</p></article>
-<article class="step"><b>04 / SEGUIMIENTO</b>
-<h3>Medimos y mejoramos</h3>
-<p>Revisamos resultados y acordamos mantenimiento y próximas mejoras.</p></article></div></div></section>
-<section class="section" id="ahorro">
-<div class="wrap calcgrid">
-<div>
-<div class="eyebrow">Calculadora de eficiencia</div>
-<h2>¿Cuánto te cuesta seguir haciendo lo mismo?</h2>
-<p class="lead">Calcula el valor potencial del tiempo que podrías liberar automatizando parte de las tareas repetitivas de tu equipo.</p>
-<div class="actions"><a href="#contacto" class="btn primary">Analizar mi empresa ↗</a></div></div>
-<div class="calc"><label class="control"><span>Horas repetitivas del equipo al mes <output id="hoursO">80 h</output></span><input id="hours" type="range" min="0" max="500" step="5" value="80"></label><label class="control"><span>Coste medio por hora <output id="rateO">25 €</output></span><input id="rate" type="range" min="10" max="80" step="1" value="25"></label><label class="control"><span>Reducción hipotética de tareas <output id="pctO">40 %</output></span><input id="pct" type="range" min="0" max="90" step="5" value="40"></label>
-<div class="result" aria-live="polite">
-<div><small>Horas liberadas al mes</small><b id="timeR">32 h</b></div>
-<div><small>Valor anual del tiempo</small><b id="moneyR">9.600 €</b></div></div>
-<p class="note">Estimación bruta: no incluye inversión, mantenimiento, costes de herramientas ni garantiza ahorro de caja. La viabilidad se valida en el diagnóstico.</p></div></div></section>
-<section class="section soft" id="sectores">
-<div class="wrap">
-<div class="eyebrow">Para empresas reales</div>
-<h2>Tu sector cambia. La necesidad de mejorar, no.</h2>
-<p class="lead">Trabajamos con pymes y profesionales de diferentes sectores, adaptando el diagnóstico a sus operaciones, equipo y herramientas.</p>
-<div class="sectors"><span>Asesorías y despachos</span><span>Industria</span><span>Comercio y e-commerce</span><span>Logística</span><span>Hostelería</span><span>Servicios profesionales</span><span>Inmobiliarias</span><span>Otros sectores</span></div></div></section>
-<section class="section" id="colaboradores">
-<div class="wrap">
-<div class="partner">
-<div>
-<div class="eyebrow">Programa de colaboración</div>
-<h2>Crece con Savertia.</h2>
-<p>Si asesoras a empresas o conoces negocios que necesitan mejorar sus procesos, podemos colaborar. Tú mantienes la relación de confianza; nosotros aportamos metodología y soluciones.</p>
-<div class="actions"><a href="#contacto" class="btn light" data-interest="Colaboración profesional">Quiero colaborar ↗</a><button class="btn ghost" data-open="portals">Acceder a mi portal</button></div></div>
-<div class="partner-list">
-<div><span class="tick">✓</span>Derivación y seguimiento de oportunidades</div>
-<div><span class="tick">✓</span>Visibilidad de proyectos y comisiones pactadas</div>
-<div><span class="tick">✓</span>Recursos, documentación y soporte</div>
-<div><span class="tick">✓</span>Portal personalizado para colaboradores</div></div></div></div></section>
-<section class="section soft" id="preguntas">
-<div class="wrap">
-<div class="eyebrow">Preguntas frecuentes</div>
-<h2>Lo que necesitas saber.</h2>
-<div class="faq">
-<details><summary>¿Tengo que utilizar inteligencia artificial?</summary>
-<p>No necesariamente. Recomendamos automatización, mejoras de procesos, integración de sistemas o IA únicamente cuando aporten valor.</p></details>
-<details><summary>¿Cuánto cuesta un proyecto?</summary>
-<p>Depende de su alcance y complejidad. Tras el diagnóstico, planteamos una propuesta con fases, entregables, costes y condiciones.</p></details>
-<details><summary>¿Tengo que cambiar mis herramientas actuales?</summary>
-<p>Siempre que sea viable, buscamos aprovechar las herramientas que ya utilizas antes de proponer nuevas.</p></details>
-<details><summary>¿Cómo funciona el programa de colaboradores?</summary>
-<p>Las condiciones se acuerdan individualmente, incluyendo el proceso de derivación, seguimiento y las comisiones que correspondan.</p></details>
-<details><summary>¿Cómo se accede a los portales privados?</summary>
-<p>Entra desde Área privada y elige Clientes o Colaboradores. El acceso está reservado a cuentas habilitadas por Savertia.</p></details></div></div></section>
-<section class="section" id="contacto">
-<div class="wrap contactgrid">
-<div>
-<div class="eyebrow">Hablemos</div>
-<h2>El primer paso es entender tu negocio.</h2>
-<p class="lead">Cuéntanos qué quieres mejorar. Prepararemos el enfoque adecuado para analizar las oportunidades de tu empresa.</p>
-<p style="margin-top:20px;font-size:.88rem">No necesitas tener un proyecto técnico definido para empezar.</p></div>
-<form class="form" id="contactForm">
-<div class="fields"><label class="field">Nombre<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label><label class="field">Empresa<input name="empresa" required autocomplete="organization" placeholder="Nombre de la empresa"></label><label class="field full">Correo profesional<input name="correo" type="email" required autocomplete="email" placeholder="nombre@empresa.es"></label><label class="field full">¿En qué podemos ayudarte?<select name="interes" id="interest"><option>Diagnóstico empresarial</option><option>Automatización de procesos</option><option>Inteligencia artificial</option><option>Integración de herramientas</option><option>Colaboración profesional</option><option>Otro</option></select></label><label class="field full">Cuéntanos tu necesidad<textarea name="mensaje" placeholder="¿Qué proceso o problema quieres mejorar?"></textarea></label><label class="check full"><input type="checkbox" required> Entiendo que esta versión prepara una solicitud local y no la envía automáticamente.</label><label class="check full"><input type="checkbox" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</span></label><p class="privacy-info full"><strong>Información básica sobre protección de datos.</strong> Responsable: titulares de Savertia (ver <a href="aviso-legal.html">Aviso legal</a>). Finalidad: atender tu solicitud y preparar un diagnóstico o propuesta. Legitimación: medidas precontractuales a petición tuya. Destinatarios: no se ceden datos salvo obligación legal; proveedores que actúan por nuestra cuenta. Derechos: acceso, rectificación, supresión y demás derechos explicados en la <a href="privacidad.html">Política de privacidad</a>.</p></div>
-<p class="note">Versión de demostración: no se almacenan ni envían datos a ningún servidor. No introduzcas datos sensibles.</p><button class="btn primary" type="submit">Preparar solicitud ↗</button>
-<div class="feedback" id="formFeedback" aria-live="polite"></div>
-<div class="actions hidden" id="formActions" style="margin-top:8px"><button class="btn outline" type="button" id="copyRequest">Copiar solicitud</button><button class="btn outline" type="button" id="downloadRequest">Guardar solicitud</button></div></form>
-</div></section>
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/savertia.css">
+<link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="bar">
+  <div class="shell bar-in">
+    <a href="#inicio" class="brand" aria-label="Savertia, inicio">
+      <img src="img/logo-icono-claro.png" alt="" width="34" height="34">
+      <img src="img/logo-texto-claro.png" alt="Savertia" class="brand-word" width="118" height="17">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="#problemas">Soluciones</a>
+      <a href="#metodo">Método</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#colaboradores">Colaboradores</a>
+      <button type="button" class="nav-link" data-open="portales">Área privada</button>
+    </nav>
+    <a class="btn btn-gold bar-cta" href="#contacto">Pedir diagnóstico</a>
+    <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Consultoría de optimización para pymes</p>
+      <h1 class="display"><span>Haz que tu empresa</span><span class="gold">funcione mejor.</span></h1>
+      <p class="hero-lead">Encontramos dónde se pierden tiempo, dinero y ventas en tu día a día, y lo ordenamos con procesos claros, automatización y control financiero. Inteligencia artificial, solo cuando aporta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#contacto">Pedir diagnóstico gratuito</a>
+        <a class="btn btn-line" href="#metodo">Ver cómo trabajamos</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>Diagnóstico inicial</strong> sin coste</li>
+        <li><strong>Precio cerrado</strong> por entregable</li>
+        <li><strong>Resultado medido</strong> a los 30 días</li>
+      </ul>
+    </div>
+
+    <figure class="panel hero-panel" aria-label="Ejemplo ilustrativo de un panel de presupuestos pendientes">
+      <div class="panel-top">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="panel-title">Presupuestos pendientes</span>
+        <span class="tag">Ejemplo</span>
+      </div>
+      <div class="kpis">
+        <div><span class="kpi-num" id="kpiOpen">12</span><span class="kpi-lab">abiertos</span></div>
+        <div><span class="kpi-num warn" id="kpiLate">4</span><span class="kpi-lab">sin acción 48 h</span></div>
+        <div><span class="kpi-num" id="kpiVal">38.400 €</span><span class="kpi-lab">en juego</span></div>
+      </div>
+      <ul class="rows" id="heroRows">
+        <li><span class="who">Taller mecánico</span><span class="amt">6.200 €</span><span class="st late">3 días sin respuesta</span></li>
+        <li><span class="who">Clínica dental</span><span class="amt">2.950 €</span><span class="st late">2 días sin respuesta</span></li>
+        <li><span class="who">Distribuidora</span><span class="amt">11.400 €</span><span class="st ok">Llamada hoy · Laura</span></li>
+        <li><span class="who">Ferretería</span><span class="amt">1.780 €</span><span class="st late">5 días sin respuesta</span></li>
+        <li><span class="who">Estudio de arquitectura</span><span class="amt">4.300 €</span><span class="st ok">Revisión mañana · Marc</span></li>
+      </ul>
+      <button type="button" class="panel-btn" id="heroFix">Asignar responsable y fecha a todos</button>
+      <figcaption>Datos ficticios. Así se ve un registro único con responsable y próxima acción.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PROBLEMAS -->
+<section class="sec" id="problemas">
+  <div class="shell">
+    <div class="sec-head">
+      <h2 class="display-2">Problemas concretos.<br><span class="gold">Mejoras que se miden.</span></h2>
+      <p class="sec-lead">Empezamos por un proceso que duele y lo dejamos funcionando, con un indicador para comprobar que ha mejorado.</p>
+    </div>
+
+    <div class="switch">
+      <div class="switch-list" role="tablist" aria-label="Problemas que resolvemos">
+        <button role="tab" id="t-pres" aria-controls="p-pres" aria-selected="true" class="sw">
+          <span class="sw-title">Presupuestos olvidados</span>
+          <span class="sw-sub">Nadie sabe qué ofertas siguen vivas ni quién debe llamar.</span>
+        </button>
+        <button role="tab" id="t-doc" aria-controls="p-doc" aria-selected="false" class="sw" tabindex="-1">
+          <span class="sw-title">Documentación incompleta</span>
+          <span class="sw-sub">Expedientes parados porque falta un papel y se pide tres veces.</span>
+        </button>
+        <button role="tab" id="t-inf" aria-controls="p-inf" aria-selected="false" class="sw" tabindex="-1">
+          <span class="sw-title">Informes manuales</span>
+          <span class="sw-sub">Horas copiando datos de un sitio a otro cada final de mes.</span>
+        </button>
+        <button role="tab" id="t-fin" aria-controls="p-fin" aria-selected="false" class="sw" tabindex="-1">
+          <span class="sw-title">Rentabilidad a ciegas</span>
+          <span class="sw-sub">Se factura, pero no se sabe qué cliente o servicio deja margen.</span>
+        </button>
+      </div>
+
+      <div class="switch-stage">
+        <div class="stage" role="tabpanel" id="p-pres" aria-labelledby="t-pres">
+          <div class="panel">
+            <div class="panel-top"><span class="panel-title">Registro único de oportunidades</span><span class="tag">Ejemplo</span></div>
+            <div class="flow">
+              <div class="flow-step"><span class="fs-n">Entra la solicitud</span><span class="fs-d">Correo, web o teléfono</span></div>
+              <div class="flow-step"><span class="fs-n">Responsable y fecha</span><span class="fs-d">Nadie se queda sin asignar</span></div>
+              <div class="flow-step hl"><span class="fs-n">Aviso a las 48 h</span><span class="fs-d">Si no hay acción registrada</span></div>
+              <div class="flow-step"><span class="fs-n">Ganado o perdido</span><span class="fs-d">Con el motivo anotado</span></div>
+            </div>
+          </div>
+          <dl class="deliver">
+            <div><dt>Qué entregamos</dt><dd>Registro único, responsable por oferta, próxima acción y lista de excepciones, con las herramientas que ya usas.</dd></div>
+            <div><dt>Cómo lo medimos</dt><dd>Porcentaje de presupuestos sin acción a las 48 horas, antes y después.</dd></div>
+          </dl>
+        </div>
+
+        <div class="stage" role="tabpanel" id="p-doc" aria-labelledby="t-doc" hidden>
+          <div class="panel">
+            <div class="panel-top"><span class="panel-title">Expediente 2027-031</span><span class="tag">Ejemplo</span></div>
+            <ul class="checks">
+              <li class="done">Contrato firmado</li>
+              <li class="done">Datos fiscales del cliente</li>
+              <li class="miss">Certificado de titularidad bancaria <em>Aviso enviado</em></li>
+              <li class="done">Presupuesto aceptado</li>
+              <li class="miss">Autorización de tratamiento de datos <em>Aviso enviado</em></li>
+            </ul>
+            <div class="bar-meter" aria-hidden="true"><span style="width:60%"></span></div>
+            <p class="meter-lab">3 de 5 documentos · revisión humana antes del cierre</p>
+          </div>
+          <dl class="deliver">
+            <div><dt>Qué entregamos</dt><dd>Lista por tipo de expediente, aviso automático de lo que falta y revisión antes de cerrar.</dd></div>
+            <div><dt>Cómo lo medimos</dt><dd>Minutos por expediente y solicitudes repetidas al cliente.</dd></div>
+          </dl>
+        </div>
+
+        <div class="stage" role="tabpanel" id="p-inf" aria-labelledby="t-inf" hidden>
+          <div class="panel">
+            <div class="panel-top"><span class="panel-title">Informe mensual de ventas</span><span class="tag">Ejemplo</span></div>
+            <div class="merge">
+              <div class="src">Programa de facturación</div>
+              <div class="src">Hoja de pedidos</div>
+              <div class="merge-arrow" aria-hidden="true"></div>
+              <div class="out">Informe consolidado<span>sin duplicados · conciliado con el original</span></div>
+            </div>
+            <div class="spark" aria-hidden="true">
+              <span style="height:38%"></span><span style="height:52%"></span><span style="height:47%"></span><span style="height:63%"></span><span style="height:58%"></span><span style="height:71%"></span><span style="height:66%"></span><span style="height:80%"></span>
+            </div>
+          </div>
+          <dl class="deliver">
+            <div><dt>Qué entregamos</dt><dd>Consolidación automática de dos fuentes, control de duplicados y comprobación contra el dato original.</dd></div>
+            <div><dt>Cómo lo medimos</dt><dd>Horas de preparación y diferencias detectadas cada mes.</dd></div>
+          </dl>
+        </div>
+
+        <div class="stage" role="tabpanel" id="p-fin" aria-labelledby="t-fin" hidden>
+          <div class="panel">
+            <div class="panel-top"><span class="panel-title">Margen por servicio</span><span class="tag">Ejemplo</span></div>
+            <ul class="margins">
+              <li><span>Mantenimiento</span><span class="mbar"><i style="width:68%"></i></span><b>68 %</b></li>
+              <li><span>Instalaciones</span><span class="mbar"><i style="width:41%"></i></span><b>41 %</b></li>
+              <li><span>Urgencias</span><span class="mbar low"><i style="width:12%"></i></span><b>12 %</b></li>
+            </ul>
+            <div class="cash">
+              <span class="cash-lab">Previsión de tesorería · 13 semanas</span>
+              <svg viewBox="0 0 260 60" role="img" aria-label="Línea de previsión de caja con una semana de tensión marcada">
+                <path d="M0 30 L20 26 L40 28 L60 22 L80 24 L100 34 L120 46 L140 40 L160 30 L180 26 L200 20 L220 22 L240 16 L260 14" fill="none" stroke="#2FB3A6" stroke-width="2"/>
+                <line x1="0" y1="44" x2="260" y2="44" stroke="#D8B15D" stroke-dasharray="3 4" stroke-width="1"/>
+                <circle cx="120" cy="46" r="4" fill="#D8B15D"/>
+              </svg>
+            </div>
+          </div>
+          <dl class="deliver">
+            <div><dt>Qué entregamos</dt><dd>Cuadro de mando de márgenes por cliente o servicio, presupuesto frente a real y previsión de caja con alertas.</dd></div>
+            <div><dt>Cómo lo medimos</dt><dd>Margen visible cada mes y desviación entre la previsión y la caja real.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODO -->
+<section class="sec sec-grid" id="metodo">
+  <div class="shell method">
+    <div class="method-copy">
+      <h2 class="display-2">Cuatro fases.<br><span class="gold">Ninguna sorpresa.</span></h2>
+      <p class="sec-lead">Antes de tocar nada sabes qué haremos, cuánto cuesta y cómo comprobaremos que ha funcionado.</p>
+      <ol class="phases" id="phases">
+        <li><button type="button" data-layer="0" aria-pressed="true"><span class="ph-n">01</span><span class="ph-t">Encaje</span></button>
+          <p>Una conversación de 30 minutos para entender el problema, quién decide y con qué herramientas trabajáis.</p></li>
+        <li><button type="button" data-layer="1" aria-pressed="false"><span class="ph-n">02</span><span class="ph-t">Auditoría</span></button>
+          <p>Hasta una hora más, sin coste: revisamos una muestra real, calculamos lo que cuesta hoy y te damos una propuesta cerrada.</p></li>
+        <li><button type="button" data-layer="2" aria-pressed="false"><span class="ph-n">03</span><span class="ph-t">Implantación</span></button>
+          <p>Probamos con datos ficticios, hacemos copia y un cambio gradual. Siempre hay vuelta atrás.</p></li>
+        <li><button type="button" data-layer="3" aria-pressed="false"><span class="ph-n">04</span><span class="ph-t">Cierre y medición</span></button>
+          <p>Formación, manual y accesos para tu equipo. A los 30 días comparamos el antes y el después.</p></li>
+      </ol>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <svg viewBox="0 0 420 470" id="stack"><g class="layer" data-i="3" transform="translate(0,16)"><path class="top" d="M210 10 L400 70 L210 130 L20 70 Z"/><path class="side-l" d="M20 70 L210 130 L210 144 L20 84 Z"/><path class="side-r" d="M210 130 L400 70 L400 84 L210 144 Z"/><text x="46" y="88" transform="rotate(17.5 46 88)">04  Cierre y medición</text></g><g class="layer" data-i="2" transform="translate(0,112)"><path class="top" d="M210 10 L400 70 L210 130 L20 70 Z"/><path class="side-l" d="M20 70 L210 130 L210 144 L20 84 Z"/><path class="side-r" d="M210 130 L400 70 L400 84 L210 144 Z"/><text x="46" y="88" transform="rotate(17.5 46 88)">03  Implantación</text></g><g class="layer" data-i="1" transform="translate(0,208)"><path class="top" d="M210 10 L400 70 L210 130 L20 70 Z"/><path class="side-l" d="M20 70 L210 130 L210 144 L20 84 Z"/><path class="side-r" d="M210 130 L400 70 L400 84 L210 144 Z"/><text x="46" y="88" transform="rotate(17.5 46 88)">02  Auditoría</text></g><g class="layer" data-i="0" transform="translate(0,304)"><path class="top" d="M210 10 L400 70 L210 130 L20 70 Z"/><path class="side-l" d="M20 70 L210 130 L210 144 L20 84 Z"/><path class="side-r" d="M210 130 L400 70 L400 84 L210 144 Z"/><text x="46" y="88" transform="rotate(17.5 46 88)">01  Encaje</text></g></svg>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPIOS -->
+<section class="sec" id="principios">
+  <div class="shell">
+    <h2 class="display-2">Cómo trabajamos.</h2>
+    <div class="principles">
+      <div><h3>Si no necesitas IA, te lo decimos.</h3><p>Proponemos la opción más rentable para ti, aunque facturemos menos. A veces basta con activar una función que ya tienes.</p></div>
+      <div><h3>Primero, lo que ya usas.</h3><p>Aprovechamos tus herramientas actuales antes de proponer otras nuevas. Las licencias, a tu nombre.</p></div>
+      <div><h3>Precio cerrado y por escrito.</h3><p>Alcance, entregables, plazos y lo que queda fuera, antes de empezar. Las ampliaciones se presupuestan aparte.</p></div>
+      <div><h3>Tu equipo, autónomo.</h3><p>Cada entrega incluye manual, formación y una prueba que hace tu propio equipo. No dependes de nosotros.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section class="tools" aria-label="Herramientas con las que solemos trabajar">
+  <div class="shell tools-in">
+    <p class="tools-lab">Trabajamos sobre las herramientas que ya tienes</p>
+    <button type="button" class="tools-pause" id="toolsPause" aria-pressed="false">Pausar</button>
+  </div>
+  <div class="ticker" id="ticker">
+    <div class="ticker-track">
+      <span>Excel</span><span>Google Sheets</span><span>Google Workspace</span><span>Microsoft 365</span><span>Outlook</span><span>HubSpot</span><span>Holded</span><span>A3</span><span>Notion</span><span>Make</span><span>n8n</span><span>Power BI</span><span>Looker Studio</span><span>WhatsApp Business</span><span>ChatGPT</span><span>Claude</span>
+      <span aria-hidden="true">Excel</span><span aria-hidden="true">Google Sheets</span><span aria-hidden="true">Google Workspace</span><span aria-hidden="true">Microsoft 365</span><span aria-hidden="true">Outlook</span><span aria-hidden="true">HubSpot</span><span aria-hidden="true">Holded</span><span aria-hidden="true">A3</span><span aria-hidden="true">Notion</span><span aria-hidden="true">Make</span><span aria-hidden="true">n8n</span><span aria-hidden="true">Power BI</span><span aria-hidden="true">Looker Studio</span><span aria-hidden="true">WhatsApp Business</span><span aria-hidden="true">ChatGPT</span><span aria-hidden="true">Claude</span>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="sec" id="calculadora">
+  <div class="shell calc">
+    <div>
+      <h2 class="display-2">¿Cuánto te cuesta<br><span class="gold">seguir igual?</span></h2>
+      <p class="sec-lead">Mueve los valores y calcula el tiempo que podrías liberar. Es una estimación: no incluye el coste de implantación ni supone ahorro de caja automático.</p>
+    </div>
+    <div class="panel calc-panel">
+      <label class="rng"><span>Horas de tareas repetitivas al mes <output id="hoursO">80 h</output></span><input id="hours" type="range" min="0" max="500" step="5" value="80"></label>
+      <label class="rng"><span>Coste medio por hora <output id="rateO">25 €</output></span><input id="rate" type="range" min="10" max="80" step="1" value="25"></label>
+      <label class="rng"><span>Reducción posible <output id="pctO">40 %</output></span><input id="pct" type="range" min="0" max="90" step="5" value="40"></label>
+      <div class="calc-out">
+        <div><span class="kpi-num" id="freeH">32 h</span><span class="kpi-lab">liberadas al mes</span></div>
+        <div><span class="kpi-num gold-num" id="yearV">9.600 €</span><span class="kpi-lab">valor del tiempo al año</span></div>
+      </div>
+      <p class="calc-note">El cálculo se hace en tu navegador. No se envía ni se guarda nada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIEN + EQUIPO -->
+<section class="sec sec-alt" id="equipo">
+  <div class="shell two">
+    <div>
+      <h2 class="display-2">Para quién.</h2>
+      <ul class="for">
+        <li><strong>Pymes de 10 a 50 personas</strong> con herramientas que no se hablan entre sí y tareas que dependen de la memoria de alguien.</li>
+        <li><strong>Despachos y asesorías</strong> que quieren ordenar su propio trabajo o derivar a clientes con problemas operativos.</li>
+        <li><strong>Gerentes que deciden</strong> y quieren ver números antes de invertir.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="display-2">Quiénes somos.</h2>
+      <div class="people">
+        <div class="person"><span class="mono-badge" aria-hidden="true">AV</span><div><h3>Aleix Villagrasa</h3><p>Finanzas y rentabilidad. Control de costes, márgenes, tesorería y análisis de mercado.</p></div></div>
+        <div class="person"><span class="mono-badge" aria-hidden="true">FG</span><div><h3>Fran García</h3><p>Procesos y tecnología. Relación con clientes, CRM, implantación y formación de equipos.</p></div></div>
+      </div>
+      <p class="people-note">Dos socios, una sola forma de trabajar: tratar cada empresa como si fuera nuestra.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLABORADORES -->
+<section class="sec" id="colaboradores">
+  <div class="shell collab">
+    <div>
+      <h2 class="display-2">¿Tienes una asesoría<br><span class="gold">o un despacho?</span></h2>
+      <p class="sec-lead">Tus clientes te cuentan sus problemas de gestión antes que a nadie. Si nos los presentas, nos ocupamos de la parte operativa sin que tu despacho asuma la implantación.</p>
+      <a class="btn btn-gold" href="#contacto" data-interest="Colaboración profesional">Quiero colaborar</a>
+    </div>
+    <ul class="collab-list">
+      <li><h3>Presentación con permiso</h3><p>Solo contactamos con quien ha aceptado que nos presentes.</p></li>
+      <li><h3>Seguimiento visible</h3><p>Ves el estado de cada derivación en tu portal de colaborador.</p></li>
+      <li><h3>Comisión por cliente cerrado</h3><p>Condiciones claras y por escrito desde el primer día.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec sec-alt" id="preguntas">
+  <div class="shell faq-wrap">
+    <h2 class="display-2">Preguntas frecuentes.</h2>
+    <div class="faq">
+      <details><summary>¿Tengo que utilizar inteligencia artificial?</summary><p>No necesariamente. Proponemos automatización, mejoras de procesos, integración de sistemas o IA solo cuando aportan valor.</p></details>
+      <details><summary>¿Cuánto cuesta un proyecto?</summary><p>Depende de su alcance. Tras el diagnóstico gratuito te damos una propuesta cerrada con fases, entregables, precio y condiciones.</p></details>
+      <details><summary>¿Con qué tipo de empresas trabajáis?</summary><p>Con pymes, autónomos y despachos profesionales de cualquier sector. Lo importante no es el tamaño, sino que haya tareas o procesos que se puedan simplificar.</p></details>
+      <details><summary>¿Tengo que cambiar mis herramientas actuales?</summary><p>Siempre que sea viable, aprovechamos las que ya utilizas antes de proponer otras nuevas.</p></details>
+      <details><summary>¿Ofrecéis asesoramiento financiero o de inversión?</summary><p>No. Ayudamos a controlar costes, márgenes y tesorería de la empresa. No recomendamos inversiones, no vendemos productos financieros ni seguros y no intermediamos financiación.</p></details>
+      <details><summary>¿Cómo funciona el programa de colaboradores?</summary><p>Las condiciones se acuerdan por escrito con cada colaborador: proceso de derivación, seguimiento y comisión por cliente cerrado.</p></details>
+      <details><summary>¿Cómo se accede a los portales privados?</summary><p>Desde «Área privada», eligiendo Clientes o Colaboradores. El acceso está reservado a cuentas habilitadas por Savertia.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec" id="contacto">
+  <div class="shell contact">
+    <div>
+      <h2 class="display">Hablemos.</h2>
+      <p class="sec-lead">Cuéntanos qué quieres mejorar. No hace falta tener un proyecto técnico definido.</p>
+      <p class="contact-mail">Escríbenos a <a href="mailto:admin@savertia.com">admin@savertia.com</a></p>
+    </div>
+    <form class="panel form" id="contactForm" novalidate>
+      <div class="f-row">
+        <label class="fld">Nombre<input name="nombre" required autocomplete="name"></label>
+        <label class="fld">Empresa<input name="empresa" required autocomplete="organization"></label>
+      </div>
+      <label class="fld">Correo profesional<input name="correo" type="email" required autocomplete="email"></label>
+      <label class="fld">¿Qué te interesa?
+        <select name="interes" id="interest">
+          <option>Diagnóstico gratuito</option>
+          <option>Ordenar presupuestos y ventas</option>
+          <option>Automatizar documentación o informes</option>
+          <option>Control financiero y rentabilidad</option>
+          <option>Colaboración profesional</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label class="fld">¿Qué proceso o problema quieres mejorar?<textarea name="mensaje" rows="4"></textarea></label>
+      <label class="chk"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
+      <p class="privacy-mini"><strong>Protección de datos.</strong> Responsables: titulares de Savertia (ver <a href="aviso-legal.html">Aviso legal</a>). Finalidad: atender tu solicitud. Legitimación: medidas precontractuales a petición tuya. Destinatarios: no se ceden datos salvo obligación legal. Derechos: acceso, rectificación, supresión y demás, en la <a href="privacidad.html">Política de privacidad</a>.</p>
+      <button type="submit" class="btn btn-gold">Enviar solicitud</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 </main>
+
 <footer class="foot">
-<div class="wrap">
-<div class="foot-grid">
-<div><a href="#inicio" class="brand"><img class="mark" src="img/logo-icono.png" alt=""><img class="word" src="img/logo-texto.png" alt="Savertia"></a>
-<p>Consultoría estratégica de optimización empresarial. Soluciones con propósito, tecnología con sentido.</p></div>
-<div>
-<h3>Explora</h3><a href="#servicios">Soluciones</a><a href="#metodo">Metodología</a><a href="#ahorro">Calculadora</a><a href="#contacto">Contacto</a></div>
-<div>
-<h3>Acceso y colaboración</h3><a href="#colaboradores">Programa de colaboradores</a><button class="link" data-open="portals">Área privada</button><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Política de privacidad</a><a href="cookies.html">Política de cookies</a></div></div>
-<div class="bottom"><span>© <span id="year">2026</span> Savertia · Proyecto empresarial</span><span class="legal-links"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></span></div></div></footer>
-<dialog id="portals">
-<div class="dialog-head">
-<h2>Área privada</h2><button class="close" data-close aria-label="Cerrar">×</button></div>
-<p>Selecciona tu área. Acceso reservado a cuentas habilitadas por Savertia; los módulos de gestión aún están en preparación.</p>
-<div class="portals" id="portalList">
-<div class="portal"><div><strong>Clientes</strong><p>Seguimiento de proyectos y documentación</p></div><a class="btn primary" href="https://portal.savertia.com/clientes" aria-label="Acceder al portal de clientes">Acceder ↗</a></div>
-<div class="portal"><div><strong>Colaboradores</strong><p>Derivaciones, comisiones, recursos y soporte</p></div><a class="btn primary" href="https://portal.savertia.com/colaboradores" aria-label="Acceder al portal de colaboradores">Acceder ↗</a></div>
-</div></dialog>
-<dialog id="legal">
-<div class="dialog-head">
-<h2>Información legal</h2><button class="close" data-close aria-label="Cerrar">×</button></div>
-<p>Consulta el <a href="aviso-legal.html">Aviso legal</a>, la <a href="privacidad.html">Política de privacidad</a> y la <a href="cookies.html">Política de cookies</a>. La calculadora no transmite datos y el formulario de esta versión prepara un texto local. Los portales privados tienen sus propias condiciones.</p></dialog>
-<script src="js/app.js?v=accesos-2"></script></body></html>
+  <div class="shell foot-in">
+    <div class="foot-brand">
+      <img src="img/logo-icono-claro.png" alt="" width="34" height="34">
+      <img src="img/logo-texto-claro.png" alt="Savertia" class="brand-word" width="118" height="17">
+      <p>Consultoría de optimización empresarial para pymes.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Pie de página">
+      <a href="#problemas">Soluciones</a><a href="#metodo">Método</a><a href="#calculadora">Calculadora</a><a href="#colaboradores">Colaboradores</a><a href="#contacto">Contacto</a>
+    </nav>
+    <nav class="foot-nav" aria-label="Información legal">
+      <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><button type="button" class="nav-link" data-open="portales">Área privada</button>
+    </nav>
+  </div>
+  <div class="shell foot-base"><span>© <span id="year">2026</span> Savertia</span><a href="#inicio">Volver arriba</a></div>
+</footer>
+
+<dialog id="portales" aria-labelledby="portalesTit">
+  <div class="dlg-head"><h2 id="portalesTit">Área privada</h2><button type="button" class="dlg-close" data-close aria-label="Cerrar">×</button></div>
+  <p>Acceso reservado a cuentas habilitadas por Savertia.</p>
+  <div class="portal-list">
+    <a class="portal" href="https://portal.savertia.com/clientes"><strong>Clientes</strong><span>Seguimiento de proyectos y documentación</span></a>
+    <a class="portal" href="https://portal.savertia.com/colaboradores"><strong>Colaboradores</strong><span>Derivaciones, comisiones, recursos y soporte</span></a>
+  </div>
+</dialog>
+
+<script src="js/savertia.js"></script>
+</body>
+</html>

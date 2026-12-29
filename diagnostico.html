@@ -15,22 +15,52 @@
 <header class="fbar">
   <div class="fshell fbar-in">
     <a href="index.html" class="fbrand" aria-label="Savertia, inicio"><img src="img/logo-icono-claro.png" alt="" width="32" height="32"><img src="img/logo-texto-claro.png" alt="Savertia" width="112" height="16"></a>
+    <a class="fbar-back" href="index.html">Volver a la web</a>
     <span class="fbar-note" id="refNote" hidden>Te lo recomienda <strong id="refName"></strong></span>
   </div>
 </header>
 
-<main class="fshell fmain">
-  <section class="intro">
-    <h1>Diagnóstico gratuito</h1>
+<main class="dx">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="dx-grid">
+  <aside class="side">
+    <p class="kicker">Para empresas que trabajan con <span id="refInline">nuestras asesorías colaboradoras</span></p>
+    <h1>Diagnóstico<br>gratuito</h1>
     <p class="lead">Cuéntanos en unos 3 minutos dónde pierde tiempo o dinero tu empresa. Lo revisamos y te proponemos una primera conversación de 30 minutos, sin coste ni compromiso.</p>
     <ul class="promises">
       <li>Sin coste ni compromiso</li>
       <li>Respuesta en 2 días laborables</li>
       <li>Tus datos no se ceden a terceros</li>
     </ul>
-  </section>
 
-  <form class="fcard" id="dx" name="diagnostico" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="campo_web" novalidate>
+    <section class="live tilt" aria-live="polite" aria-label="Resumen de tu solicitud">
+      <span class="glare" aria-hidden="true"></span>
+      <header class="live-head">
+        <h2>Tu diagnóstico</h2>
+        <span class="live-pct"><b id="pct">0</b>% completado</span>
+      </header>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <dl class="live-rows">
+        <div><dt>Empresa</dt><dd id="sEmpresa" class="empty">Sin indicar</dd></div>
+        <div><dt>Sector</dt><dd id="sSector" class="empty">Sin indicar</dd></div>
+        <div><dt>Equipo</dt><dd id="sTamano" class="empty">Sin indicar</dd></div>
+        <div><dt>Áreas a mejorar</dt><dd id="sAreas" class="empty">Ninguna todavía</dd></div>
+      </dl>
+      <div class="hours">
+        <span class="hours-n" id="sHoras">–</span>
+        <span class="hours-t" id="sHorasT">horas al año en tareas que se podrían ordenar o automatizar</span>
+      </div>
+      <p class="live-note">Estimación orientativa a partir de tus respuestas. La afinamos en la llamada.</p>
+    </section>
+
+    <ol class="after">
+      <li><b>Revisamos tu caso</b><span>y preparamos preguntas concretas.</span></li>
+      <li><b>Hablamos 30 minutos</b><span>por teléfono o videollamada.</span></li>
+      <li><b>Propuesta cerrada por escrito</b><span>si encaja. Si no, te lo decimos.</span></li>
+    </ol>
+  </aside>
+
+  <form class="fcard tilt-soft" id="dx" name="diagnostico" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="campo_web" novalidate>
     <input type="hidden" name="form-name" value="diagnostico">
     <input type="hidden" name="origen" id="origen" value="directo">
     <p class="hp"><label>No rellenar: <input name="campo_web" tabindex="-1" autocomplete="off"></label></p>
@@ -196,9 +226,10 @@
       <button type="button" class="fbtn" id="next">Continuar</button>
       <button type="submit" class="fbtn" id="send" hidden>Enviar solicitud</button>
     </div>
+    <p class="fhelp">¿Prefieres escribirnos? <a href="mailto:admin@savertia.com">admin@savertia.com</a></p>
   </form>
 
-  <p class="fhelp">¿Prefieres escribirnos? <a href="mailto:admin@savertia.com">admin@savertia.com</a></p>
+  </div>
 </main>
 
 <footer class="ffoot">

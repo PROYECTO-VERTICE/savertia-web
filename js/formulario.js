@@ -87,6 +87,82 @@
     send.textContent = 'Enviando…';
   });
 
+  // ---------- Interacción y resumen en vivo ----------
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (ref) $('#refInline').textContent = $('#refName').textContent;
+
+  // Volver a un paso ya completado desde el indicador
+  dots.forEach(d => d.addEventListener('click', () => {
+    const i = +d.dataset.dot;
+    if (i < cur) show(i);
+  }));
+
+  if (fine) {
+    const dx = $('.dx'), spot = $('.dx .spot');
+    dx.addEventListener('pointermove', e => {
+      const r = dx.getBoundingClientRect();
+      spot.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      spot.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+    form.addEventListener('pointermove', e => {
+      const r = form.getBoundingClientRect();
+      form.style.setProperty('--cx', `${e.clientX - r.left}px`);
+      form.style.setProperty('--cy', `${e.clientY - r.top}px`);
+    });
+    $$('.fbtn').forEach(b => b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--bx', `${e.clientX - r.left}px`);
+      b.style.setProperty('--by', `${e.clientY - r.top}px`);
+    }));
+    if (!reduce) $$('.tilt').forEach(el => {
+      const glare = $('.glare', el);
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--ry', `${(x - .5) * 7}deg`);
+        el.style.setProperty('--rx', `${(.5 - y) * 7}deg`);
+        if (glare) { glare.style.setProperty('--gx', `${x * 100}%`); glare.style.setProperty('--gy', `${y * 100}%`); }
+        el.classList.add('is-tilting');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // Resumen en vivo
+  const hoursMap = { 'Menos de 2': '≈70', '2 a 5': '≈160', '5 a 10': '≈350', 'Más de 10': '+460', 'No lo sé': '¿?' };
+  const setText = (id, val, empty) => {
+    const el = $('#' + id); const txt = val || empty;
+    if (el.textContent === txt) return;
+    el.textContent = txt;
+    el.classList.toggle('empty', !val);
+    if (val) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  };
+  const track = ['empresa', 'sector', 'tamano', 'problema', 'horas_semana', 'nombre', 'email'];
+  const update = () => {
+    const fd = new FormData(form);
+    setText('sEmpresa', (fd.get('empresa') || '').trim(), 'Sin indicar');
+    setText('sSector', fd.get('sector'), 'Sin indicar');
+    setText('sTamano', fd.get('tamano') ? `${fd.get('tamano')} personas` : '', 'Sin indicar');
+    const areas = $$('#probs input:checked').map(i => i.value);
+    setText('sAreas', areas.length ? (areas.length > 2 ? `${areas.slice(0, 2).join(', ')} y ${areas.length - 2} más` : areas.join(', ')) : '', 'Ninguna todavía');
+    const h = fd.get('horas_semana');
+    $('#sHoras').textContent = h ? hoursMap[h] : '–';
+    $('#sHorasT').textContent = h === 'No lo sé'
+      ? 'Lo calculamos juntos en la llamada'
+      : 'horas al año en tareas que se podrían ordenar o automatizar';
+    const done = track.filter(k => (fd.get(k) || '').toString().trim()).length + (areas.length ? 1 : 0);
+    const pct = Math.round(done / (track.length + 1) * 100);
+    $('#pct').textContent = pct;
+    $('#meter').style.width = pct + '%';
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+
   show(1);
   window.scrollTo(0, 0);
 })();

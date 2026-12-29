@@ -84,6 +84,70 @@
   phaseBtns.forEach(b => b.addEventListener('click', () => setPhase(+b.dataset.layer)));
   setPhase(0);
 
+
+  // ---------- Interacción al pasar el ratón ----------
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) {
+    // Foco de luz que sigue al ratón en la portada
+    const hero = $('.hero'), spot = $('.spot');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      spot.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      spot.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+
+    // Paneles que se inclinan ligeramente hacia el cursor
+    $$('.hero-panel, .stage .panel, .calc-panel').forEach(el => {
+      el.classList.add('tilt');
+      const glare = document.createElement('span'); glare.className = 'glare'; el.append(glare);
+      let raf = 0;
+      el.addEventListener('pointermove', e => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          el.style.setProperty('--ry', `${(px - .5) * 6}deg`);
+          el.style.setProperty('--rx', `${(.5 - py) * 5}deg`);
+          el.style.setProperty('--gx', `${px * 100}%`);
+          el.style.setProperty('--gy', `${py * 100}%`);
+          el.classList.add('is-tilting');
+        });
+      });
+      el.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(raf);
+        el.classList.remove('is-tilting');
+        el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+      });
+    });
+
+    // Brillo de los botones dorados donde está el cursor
+    $$('.btn-gold').forEach(b => b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--bx', `${e.clientX - r.left}px`);
+      b.style.setProperty('--by', `${e.clientY - r.top}px`);
+    }));
+
+    // Pestañas de problemas: cambian al detenerse un momento encima
+    tabs.forEach(t => {
+      let timer;
+      t.addEventListener('pointerenter', () => { timer = setTimeout(() => select(t), 180); });
+      t.addEventListener('pointerleave', () => clearTimeout(timer));
+    });
+
+    // Método: las capas y las fases responden al pasar por encima
+    const methodEl = $('.method');
+    let pinned = 0;
+    phaseBtns.forEach(b => {
+      b.addEventListener('pointerenter', () => setPhase(+b.dataset.layer));
+      b.addEventListener('click', () => { pinned = +b.dataset.layer; });
+    });
+    layers.forEach(g => {
+      g.addEventListener('pointerenter', () => setPhase(+g.dataset.i));
+      g.addEventListener('click', () => { pinned = +g.dataset.i; setPhase(pinned); });
+    });
+    methodEl.addEventListener('pointerleave', () => setPhase(pinned));
+  }
+
   // Ticker
   const pause = $('#toolsPause'), ticker = $('#ticker');
   if (reduce) { pause.hidden = true; }

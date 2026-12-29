@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071B2B">
+<title>Diagnóstico gratuito | Savertia</title>
+<meta name="description" content="Cuéntanos en 3 minutos dónde pierde tiempo o dinero tu empresa y te proponemos una primera conversación sin coste.">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/formulario.css">
+<link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+<header class="fbar">
+  <div class="fshell fbar-in">
+    <a href="index.html" class="fbrand" aria-label="Savertia, inicio"><img src="img/logo-icono-claro.png" alt="" width="32" height="32"><img src="img/logo-texto-claro.png" alt="Savertia" width="112" height="16"></a>
+    <a class="fbar-back" href="index.html">Volver a la web</a>
+    <span class="fbar-note" id="refNote" hidden>Te lo recomienda <strong id="refName"></strong></span>
+  </div>
+</header>
+
+<main class="dx">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="dx-grid">
+  <aside class="side">
+    <p class="kicker">Para empresas que trabajan con <span id="refInline">nuestras asesorías colaboradoras</span></p>
+    <h1>Diagnóstico<br>gratuito</h1>
+    <p class="lead">Cuéntanos en unos 3 minutos dónde pierde tiempo o dinero tu empresa. Lo revisamos y te proponemos una primera conversación de 30 minutos, sin coste ni compromiso.</p>
+    <ul class="promises">
+      <li>Sin coste ni compromiso</li>
+      <li>Respuesta en 2 días laborables</li>
+      <li>Tus datos no se ceden a terceros</li>
+    </ul>
+
+    <section class="live tilt" aria-live="polite" aria-label="Resumen de tu solicitud">
+      <span class="glare" aria-hidden="true"></span>
+      <header class="live-head">
+        <h2>Tu diagnóstico</h2>
+        <span class="live-pct"><b id="pct">0</b>% completado</span>
+      </header>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <dl class="live-rows">
+        <div><dt>Empresa</dt><dd id="sEmpresa" class="empty">Sin indicar</dd></div>
+        <div><dt>Sector</dt><dd id="sSector" class="empty">Sin indicar</dd></div>
+        <div><dt>Equipo</dt><dd id="sTamano" class="empty">Sin indicar</dd></div>
+        <div><dt>Áreas a mejorar</dt><dd id="sAreas" class="empty">Ninguna todavía</dd></div>
+      </dl>
+      <div class="hours">
+        <span class="hours-n" id="sHoras">–</span>
+        <span class="hours-t" id="sHorasT">horas al año en tareas que se podrían ordenar o automatizar</span>
+      </div>
+      <p class="live-note">Estimación orientativa a partir de tus respuestas. La afinamos en la llamada.</p>
+    </section>
+
+    <ol class="after">
+      <li><b>Revisamos tu caso</b><span>y preparamos preguntas concretas.</span></li>
+      <li><b>Hablamos 30 minutos</b><span>por teléfono o videollamada.</span></li>
+      <li><b>Propuesta cerrada por escrito</b><span>si encaja. Si no, te lo decimos.</span></li>
+    </ol>
+  </aside>
+
+  <form class="fcard tilt-soft" id="dx" name="diagnostico" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="campo_web" novalidate>
+    <input type="hidden" name="form-name" value="diagnostico">
+    <input type="hidden" name="origen" id="origen" value="directo">
+    <p class="hp"><label>No rellenar: <input name="campo_web" tabindex="-1" autocomplete="off"></label></p>
+
+    <ol class="steps" aria-label="Pasos del formulario">
+      <li class="is-on" data-dot="1"><span>1</span>Tu empresa</li>
+      <li data-dot="2"><span>2</span>Qué mejorar</li>
+      <li data-dot="3"><span>3</span>Contacto</li>
+    </ol>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+    <!-- PASO 1 -->
+    <fieldset class="step" data-step="1">
+      <legend>Tu empresa</legend>
+      <div class="grid2">
+        <label class="f">Nombre de la empresa<input name="empresa" required autocomplete="organization"></label>
+        <label class="f">Sector
+          <select name="sector" id="sector" required>
+            <option value="">Elige una opción</option>
+            <option>Asesoría o despacho profesional</option>
+            <option>Inmobiliaria</option>
+            <option>Construcción y reformas</option>
+            <option>Comercio y tienda online</option>
+            <option>Hostelería y restauración</option>
+            <option>Salud, clínicas y bienestar</option>
+            <option>Industria, taller o fabricación</option>
+            <option>Transporte y logística</option>
+            <option>Agricultura y alimentación</option>
+            <option>Servicios a empresas</option>
+            <option>Otro</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid2">
+        <fieldset class="f radios">
+          <legend>Personas en la empresa</legend>
+          <div class="pills">
+            <label><input type="radio" name="tamano" value="1 a 9" required><span>1–9</span></label>
+            <label><input type="radio" name="tamano" value="10 a 49"><span>10–49</span></label>
+            <label><input type="radio" name="tamano" value="50 a 249"><span>50–249</span></label>
+            <label><input type="radio" name="tamano" value="250 o más"><span>250+</span></label>
+          </div>
+        </fieldset>
+        <label class="f">Municipio o provincia<input name="ubicacion" autocomplete="address-level2"></label>
+      </div>
+      <fieldset class="f">
+        <legend>¿Con qué herramientas trabajáis hoy? <em>Marca las que uséis</em></legend>
+        <div class="chips">
+          <label><input type="checkbox" name="h_excel" value="Excel u hojas de cálculo"><span>Excel u hojas de cálculo</span></label>
+          <label><input type="checkbox" name="h_facturacion" value="Programa de facturación o contabilidad"><span>Programa de facturación o contabilidad</span></label>
+          <label><input type="checkbox" name="h_crm" value="CRM"><span>CRM</span></label>
+          <label><input type="checkbox" name="h_erp" value="ERP o programa de gestión"><span>ERP o programa de gestión</span></label>
+          <label><input type="checkbox" name="h_suite" value="Google Workspace o Microsoft 365"><span>Google Workspace o Microsoft 365</span></label>
+          <label><input type="checkbox" name="h_whatsapp" value="WhatsApp"><span>WhatsApp</span></label>
+          <label><input type="checkbox" name="h_papel" value="Papel y archivo físico"><span>Papel y archivo físico</span></label>
+        </div>
+        <input class="mt" name="herramientas_otras" placeholder="Otras o nombres concretos (A3, Holded, Sage…)" aria-label="Otras herramientas">
+      </fieldset>
+    </fieldset>
+
+    <!-- PASO 2 -->
+    <fieldset class="step" data-step="2" hidden>
+      <legend>Qué te gustaría mejorar</legend>
+      <fieldset class="f">
+        <legend>¿Dónde notas que se pierde tiempo o dinero? <em>Marca todo lo que aplique</em></legend>
+        <div class="chips" id="probs">
+          <label><input type="checkbox" name="p_presupuestos" value="Presupuestos u ofertas sin seguimiento"><span>Presupuestos u ofertas sin seguimiento</span></label>
+          <label><input type="checkbox" name="p_documentacion" value="Documentación o papeleo incompleto"><span>Documentación o papeleo incompleto</span></label>
+          <label><input type="checkbox" name="p_informes" value="Informes y datos copiados a mano"><span>Informes y datos copiados a mano</span></label>
+          <label><input type="checkbox" name="p_cobros" value="Facturación y cobros"><span>Facturación y cobros</span></label>
+          <label><input type="checkbox" name="p_margenes" value="No sé qué me deja margen"><span>No sé qué cliente o servicio me deja margen</span></label>
+          <label><input type="checkbox" name="p_tesoreria" value="Tesorería y previsión de caja"><span>Tesorería y previsión de caja</span></label>
+          <label><input type="checkbox" name="p_atencion" value="Consultas repetidas de clientes"><span>Consultas repetidas de clientes</span></label>
+          <label><input type="checkbox" name="p_agenda" value="Citas, agenda y coordinación del equipo"><span>Citas, agenda y coordinación del equipo</span></label>
+          <label><input type="checkbox" name="p_stock" value="Stock o pedidos"><span>Stock o pedidos</span></label>
+        </div>
+      </fieldset>
+      <label class="f">Cuéntanos el problema principal con tus palabras
+        <textarea name="problema" rows="4" required placeholder="Ejemplo: enviamos unos 20 presupuestos al mes y no sabemos cuáles siguen vivos ni quién tiene que llamar."></textarea>
+      </label>
+      <div class="grid2">
+        <fieldset class="f radios">
+          <legend>Horas a la semana que se van en esto</legend>
+          <div class="pills">
+            <label><input type="radio" name="horas_semana" value="Menos de 2"><span>&lt;2</span></label>
+            <label><input type="radio" name="horas_semana" value="2 a 5"><span>2–5</span></label>
+            <label><input type="radio" name="horas_semana" value="5 a 10"><span>5–10</span></label>
+            <label><input type="radio" name="horas_semana" value="Más de 10"><span>10+</span></label>
+            <label><input type="radio" name="horas_semana" value="No lo sé"><span>No lo sé</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="f radios">
+          <legend>¿Cuándo te gustaría resolverlo?</legend>
+          <div class="pills">
+            <label><input type="radio" name="plazo" value="Cuanto antes"><span>Cuanto antes</span></label>
+            <label><input type="radio" name="plazo" value="1 a 3 meses"><span>1–3 meses</span></label>
+            <label><input type="radio" name="plazo" value="Más adelante"><span>Más adelante</span></label>
+            <label><input type="radio" name="plazo" value="Solo estoy explorando"><span>Explorando</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <label class="f">Inversión orientativa que contemplarías <em>Opcional</em>
+        <select name="inversion">
+          <option value="">Prefiero no indicarlo</option>
+          <option>Aún no lo sé</option>
+          <option>Menos de 1.500 €</option>
+          <option>Entre 1.500 € y 3.000 €</option>
+          <option>Entre 3.000 € y 6.000 €</option>
+          <option>Más de 6.000 €</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <!-- PASO 3 -->
+    <fieldset class="step" data-step="3" hidden>
+      <legend>¿Cómo te contactamos?</legend>
+      <div class="grid2">
+        <label class="f">Nombre y apellidos<input name="nombre" required autocomplete="name"></label>
+        <label class="f">Cargo<input name="cargo" autocomplete="organization-title" placeholder="Gerente, socio, administración…"></label>
+      </div>
+      <div class="grid2">
+        <label class="f">Correo electrónico<input type="email" name="email" required autocomplete="email"></label>
+        <label class="f">Teléfono<input type="tel" name="telefono" autocomplete="tel" inputmode="tel"></label>
+      </div>
+      <div class="grid2">
+        <fieldset class="f radios">
+          <legend>Prefieres que te contactemos por</legend>
+          <div class="pills">
+            <label><input type="radio" name="via" value="Correo" checked><span>Correo</span></label>
+            <label><input type="radio" name="via" value="Teléfono"><span>Teléfono</span></label>
+            <label><input type="radio" name="via" value="WhatsApp"><span>WhatsApp</span></label>
+          </div>
+        </fieldset>
+        <label class="f">Mejor momento
+          <select name="franja">
+            <option>Cualquier momento</option>
+            <option>Mañanas</option>
+            <option>Mediodía</option>
+            <option>Tardes</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="f">¿Quién te ha recomendado Savertia? <em>Opcional</em><input name="recomendado_por" id="recomendado"></label>
+        <label class="f">Persona de contacto en esa asesoría <em>Opcional</em><input name="contacto_colaborador"></label>
+      </div>
+
+      <div class="consents">
+        <label class="ck"><input type="checkbox" name="acepta_privacidad" value="Sí" required><span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. <b class="req">Obligatorio</b></span></label>
+        <label class="ck" id="ckRef"><input type="checkbox" name="autoriza_informar_colaborador" value="Sí"><span>Autorizo a Savertia a informar a quien me ha recomendado del estado de mi solicitud (si hemos hablado y si se ha iniciado un proyecto), sin compartir el contenido de este formulario.</span></label>
+        <label class="ck"><input type="checkbox" name="acepta_comunicaciones" value="Sí"><span>Quiero recibir ocasionalmente información útil de Savertia. Puedo darme de baja cuando quiera.</span></label>
+      </div>
+
+      <details class="privacy">
+        <summary>Información básica sobre protección de datos</summary>
+        <p><strong>Responsables:</strong> los titulares de Savertia (ver <a href="aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a>). <strong>Finalidad:</strong> estudiar tu solicitud, contactarte y preparar un diagnóstico o una propuesta. <strong>Legitimación:</strong> medidas precontractuales a petición tuya y, para lo marcado como opcional, tu consentimiento. <strong>Destinatarios:</strong> no cedemos tus datos; si lo autorizas, solo informamos a quien te ha recomendado del estado de la solicitud. Los formularios se alojan en Netlify, Inc., con garantías para transferencias internacionales. <strong>Conservación:</strong> hasta 12 meses si no se llega a contratar. <strong>Derechos:</strong> acceso, rectificación, supresión y los demás explicados en la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>, escribiendo a admin@savertia.com.</p>
+      </details>
+    </fieldset>
+
+    <p class="ferr" id="ferr" role="alert" aria-live="assertive"></p>
+    <div class="nav-btns">
+      <button type="button" class="fbtn ghost" id="prev" hidden>Atrás</button>
+      <button type="button" class="fbtn" id="next">Continuar</button>
+      <button type="submit" class="fbtn" id="send" hidden>Enviar solicitud</button>
+    </div>
+    <p class="fhelp">¿Prefieres escribirnos? <a href="mailto:admin@savertia.com">admin@savertia.com</a></p>
+  </form>
+
+  </div>
+</main>
+
+<footer class="ffoot">
+  <div class="fshell"><span>© 2026 Savertia</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></span></div>
+</footer>
+<script src="js/formulario.js"></script>
+</body>
+</html>

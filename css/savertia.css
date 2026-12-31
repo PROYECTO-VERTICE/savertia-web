@@ -1683,12 +1683,69 @@ dialog>p {
   pointer-events: none;
   opacity: 0;
   transition: opacity .4s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(216, 177, 93, .13), transparent 60%);
-  -webkit-mask-image: linear-gradient(#000, #000);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(216, 177, 93, .1), transparent 65%)
 }
 
-.hero:hover .spot {
+.hero .spot {
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(216, 177, 93, .2), transparent 65%)
+}
+
+/* La cuadrícula de la portada se enciende alrededor del cursor */
+.hero .spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(216, 177, 93, .5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(216, 177, 93, .5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+  mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000, transparent)
+}
+
+.hero:hover>.spot,
+.sec:hover>.spot,
+.tools:hover>.spot {
   opacity: 1
+}
+
+.sec,
+.tools {
+  position: relative
+}
+
+.sec>.shell,
+.tools>.shell,
+.tools>.ticker {
+  position: relative;
+  z-index: 2
+}
+
+/* Borde que se ilumina cerca del cursor */
+.edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(220px circle at var(--ex, 50%) var(--ey, 50%), var(--gold), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .25s
+}
+
+.edge:hover::before {
+  opacity: 1
+}
+
+.person {
+  position: relative
 }
 
 .hero-grid {
@@ -1899,10 +1956,6 @@ dialog>p {
   }
 
   /* herramientas */
-  .ticker:hover .ticker-track {
-    animation-play-state: paused
-  }
-
   .ticker-track span {
     transition: color .2s
   }
@@ -1981,9 +2034,8 @@ dialog>p {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .spot,
-  .tilt .glare {
-    display: none
+  .ticker.run .ticker-track {
+    animation: tick 48s linear infinite
   }
 
   .tilt {

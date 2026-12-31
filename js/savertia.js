@@ -87,15 +87,38 @@
 
   // ---------- Interacción al pasar el ratón ----------
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (fine && !reduce) {
-    // Foco de luz que sigue al ratón en la portada
-    const hero = $('.hero'), spot = $('.spot');
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      spot.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      spot.style.setProperty('--my', `${e.clientY - r.top}px`);
+  // La luz y el color funcionan siempre; el movimiento respeta los ajustes del sistema (reduce)
+  if (fine) {
+    const follow = (el, target, x, y) => {
+      let raf = 0;
+      el.addEventListener('pointermove', e => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const r = el.getBoundingClientRect();
+          target.style.setProperty(x, `${e.clientX - r.left}px`);
+          target.style.setProperty(y, `${e.clientY - r.top}px`);
+        });
+      });
+    };
+
+    // Foco de luz que sigue al ratón en cada sección
+    $$('.hero, .sec, .tools').forEach(sec => {
+      let spot = $('.spot', sec);
+      if (!spot) {
+        spot = document.createElement('div');
+        spot.className = 'spot'; spot.setAttribute('aria-hidden', 'true');
+        sec.prepend(spot);
+      }
+      follow(sec, spot, '--mx', '--my');
     });
 
+    // Borde dorado que se enciende cerca del cursor
+    $$('.person, .flow-step, .panel').forEach(el => { el.classList.add('edge'); follow(el, el, '--ex', '--ey'); });
+
+    // Brillo de los botones dorados donde está el cursor
+    $$('.btn-gold').forEach(b => follow(b, b, '--bx', '--by'));
+  }
+  if (fine && !reduce) {
     // Paneles que se inclinan ligeramente hacia el cursor
     $$('.hero-panel, .stage .panel, .calc-panel').forEach(el => {
       el.classList.add('tilt');
@@ -120,13 +143,6 @@
       });
     });
 
-    // Brillo de los botones dorados donde está el cursor
-    $$('.btn-gold').forEach(b => b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.setProperty('--bx', `${e.clientX - r.left}px`);
-      b.style.setProperty('--by', `${e.clientY - r.top}px`);
-    }));
-
     // Pestañas de problemas: cambian al detenerse un momento encima
     tabs.forEach(t => {
       let timer;
@@ -148,14 +164,22 @@
     methodEl.addEventListener('pointerleave', () => setPhase(pinned));
   }
 
-  // Ticker
-  const pause = $('#toolsPause'), ticker = $('#ticker');
-  if (reduce) { pause.hidden = true; }
-  pause.addEventListener('click', () => {
-    const p = ticker.classList.toggle('paused');
-    pause.setAttribute('aria-pressed', p);
-    pause.textContent = p ? 'Reanudar' : 'Pausar';
-  });
+  // Ticker: si el sistema pide menos movimiento, empieza parado y se puede activar
+  const pause = $('#toolsPause'), ticker = $('#ticker'), track = $('.ticker-track');
+  const setTicker = on => {
+    ticker.classList.toggle('run', on);
+    ticker.classList.toggle('paused', !on);
+    pause.textContent = on ? 'Pausar' : (reduce ? 'Activar movimiento' : 'Reanudar');
+  };
+  pause.removeAttribute('aria-pressed');
+  setTicker(!reduce);
+  pause.addEventListener('click', () => setTicker(ticker.classList.contains('paused')));
+  // Al pasar el ratón va más despacio, sin pararse
+  const speed = v => track.getAnimations().forEach(a => { a.playbackRate = v; });
+  if (fine) {
+    ticker.addEventListener('pointerenter', () => speed(.35));
+    ticker.addEventListener('pointerleave', () => speed(1));
+  }
 
   // Calculadora (solo en el navegador)
   const h = $('#hours'), r = $('#rate'), p = $('#pct');

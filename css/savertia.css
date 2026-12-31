@@ -1990,3 +1990,23 @@ dialog>p {
     transform: none !important
   }
 }
+
+/* Contacto: acceso al diagnóstico y antispam */
+.contact-alt {
+  margin-top: 18px;
+  color: var(--mist, #93A8B5)
+}
+
+.contact-alt a {
+  color: var(--gold, #D8B15D);
+  font-weight: 600
+}
+
+.foot-brand p a {
+  color: inherit
+}
+
+.hp {
+  position: absolute;
+  left: -9999px
+}

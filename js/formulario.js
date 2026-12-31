@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const form = $('#dx');
@@ -10,11 +10,36 @@
   // Colaborador y sector desde el enlace: ?ref=asesoir&sector=inmobiliaria
   const params = new URLSearchParams(location.search);
   const clean = v => (v || '').replace(/[^\p{L}\p{N} ._-]/gu, '').slice(0, 60);
-  const ref = clean(params.get('ref'));
+  let ref = clean(params.get('ref'));
+  const via = params.get('via');
+  let verified = null;
+  if (via) {
+    form.inert = true;
+    try {
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(via)) throw Error('invalid');
+      const response = await fetch('https://tyxccydojqqcgotbuoru.supabase.co/functions/v1/diagnostic-intake?token=' + encodeURIComponent(via), {cache:'no-store',signal:AbortSignal.timeout(10000)});
+      if (!response.ok) throw Error('invalid');
+      verified = await response.json();
+      if (typeof verified.organization !== 'string' || typeof verified.source !== 'string') throw Error('invalid');
+      ref = verified.organization;
+      $('#link-token').value = via;
+    } catch {
+      const notice = document.createElement('p');
+      notice.setAttribute('role','alert');
+      notice.textContent = 'Este enlace de colaboración no está disponible. Pide a la asesoría un enlace actualizado. No se realizará ningún envío.';
+      form.before(notice);
+      form.hidden = true;
+      form.addEventListener('submit', e => e.preventDefault());
+      return;
+    }
+    form.inert = false;
+  }
   if (ref) {
-    const pretty = ref.replace(/[-_]+/g, ' ').replace(/\b\p{L}/gu, c => c.toUpperCase());
-    $('#origen').value = `colaborador:${ref}`;
+    const pretty = verified ? verified.organization + ' · ' + verified.source : ref.replace(/[-_]+/g, ' ').replace(/\b\p{L}/gu, c => c.toUpperCase());
+    $('#origen').value = verified ? 'colaborador:' + verified.organization + ':' + verified.source : `colaborador:${ref}`;
     $('#recomendado').value = pretty;
+    $('#recomendado').readOnly = true;
+    $('#refOptional').textContent = 'Asignado por el enlace';
     $('#refName').textContent = pretty;
     $('#refNote').hidden = false;
   } else {
@@ -83,6 +108,11 @@
   });
   form.addEventListener('submit', e => {
     if (!validate(cur)) { e.preventDefault(); return; }
+    if (verified) {
+      $('#link-token').value = via;
+      $('#recomendado').value = verified.organization + ' · ' + verified.source;
+      $('#origen').value = 'colaborador:' + verified.organization + ':' + verified.source;
+    }
     send.disabled = true;
     send.textContent = 'Enviando…';
   });
